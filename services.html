@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | World Creative Agency</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        .service-full {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            padding: 80px 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .service-full:last-child {
+            border-bottom: none;
+        }
+
+        .service-full.reverse {
+            direction: rtl;
+        }
+
+        .service-full.reverse>* {
+            direction: ltr;
+        }
+
+        .sf-img {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+
+        .sf-img img {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .sf-img:hover img {
+            transform: scale(1.04);
+        }
+
+        .sf-img .sf-num {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--accent);
+            color: #000;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+        }
+
+        .sf-content i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .sf-content h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            margin-bottom: 16px;
+        }
+
+        .sf-content h2 em {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .sf-content p {
+            color: var(--text-muted);
+            line-height: 1.9;
+            margin-bottom: 24px;
+        }
+
+        .sf-features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .sf-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .sf-features li i {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        /* Process */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--glass-border);
+            border: 1px solid var(--glass-border);
+        }
+
+        .process-step {
+            background: var(--bg-dark);
+            padding: 40px 28px;
+            text-align: center;
+            position: relative;
+        }
+
+        .process-step .p-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: rgba(212, 175, 55, 0.1);
+            font-weight: 700;
+            position: absolute;
+            top: 10px;
+            right: 16px;
+            line-height: 1;
+        }
+
+        .process-step i {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .process-step h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .process-step p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        @media(max-width:991px) {
+            .service-full {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .service-full.reverse {
+                direction: ltr;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:576px) {
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loader">
+        <div class="l-word">SERVICES</div>
+        <div class="l-line"></div>
+    </div>
+
+    <header id="header">
+        <div class="logo">WORLD<span>.</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger"><i class="fas fa-bars"></i></div>
+    </header>
+
+    <div class="page-hero" style="background:url('https://picsum.photos/1920/600?random=40') center/cover;">
+        <div
+            style="position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,0.95) 50%,rgba(8,8,8,0.6))">
+        </div>
+        <div class="hero-bg-text">SERVICES</div>
+        <div class="page-hero-content">
+            <div class="breadcrumb">What We Offer</div>
+            <h1>Our <em>Services</em></h1>
+        </div>
+    </div>
+
+    <!-- Services Detail -->
+    <section class="section">
+        <div class="container">
+
+            <div class="service-full reveal">
+                <div class="sf-img">
+                    <img src="https://picsum.photos/700/500?random=41" alt="Photography">
+                    <div class="sf-num">01</div>
+                </div>
+                <div class="sf-content">
+                    <i class="fas fa-camera-retro"></i>
+                    <div class="section-label">Service 01</div>
+                    <h2>Premium <em>Photography</em></h2>
+                    <div class="divider"></div>
+                    <p>We capture life's most precious moments with cinematic precision. Every frame is a work of art —
+                        composed, lit, and edited to tell your unique story with depth and emotion.</p>
+                    <ul class="sf-features">
+                        <li><i class="fas fa-check"></i> Wedding & Engagement Photography</li>
+                        <li><i class="fas fa-check"></i> Pre-Wedding Shoots</li>
+                        <li><i class="fas fa-check"></i> Corporate & Event Photography</li>
+                        <li><i class="fas fa-check"></i> Portrait & Fashion Photography</li>
+                        <li><i class="fas fa-check"></i> Professional Editing & Color Grading</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline">Book a Session</a>
+                </div>
+            </div>
+
+            <div class="service-full reverse reveal">
+                <div class="sf-img">
+                    <img src="https://picsum.photos/700/500?random=42" alt="Videography">
+                    <div class="sf-num">02</div>
+                </div>
+                <div class="sf-content">
+                    <i class="fas fa-video"></i>
+                    <div class="section-label">Service 02</div>
+                    <h2>Cinematic <em>Videography</em></h2>
+                    <div class="divider"></div>
+                    <p>Our videos are not just recordings — they are cinematic experiences. Shot with professional-grade
+                        equipment and edited with a filmmaker's eye, every video we produce is destined to be cherished.
+                    </p>
+                    <ul class="sf-features">
+                        <li><i class="fas fa-check"></i> Wedding Films & Highlights</li>
+                        <li><i class="fas fa-check"></i> Corporate & Brand Videos</li>
+                        <li><i class="fas fa-check"></i> Short Reels & Social Content</li>
+                        <li><i class="fas fa-check"></i> Music Video Production</li>
+                        <li><i class="fas fa-check"></i> Drone Aerial Footage</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline">Discuss Your Project</a>
+                </div>
+            </div>
+
+            <div class="service-full reveal">
+                <div class="sf-img">
+                    <img src="https://picsum.photos/700/500?random=43" alt="Web Development">
+                    <div class="sf-num">03</div>
+                </div>
+                <div class="sf-content">
+                    <i class="fas fa-laptop-code"></i>
+                    <div class="section-label">Service 03</div>
+                    <h2>Website <em>Development</em></h2>
+                    <div class="divider"></div>
+                    <p>We build modern, fast, and visually stunning websites that don't just look beautiful — they
+                        convert. From pixel-perfect UI design to rock-solid development, we craft digital experiences
+                        that represent your brand at its best.</p>
+                    <ul class="sf-features">
+                        <li><i class="fas fa-check"></i> Custom UI/UX Design</li>
+                        <li><i class="fas fa-check"></i> Responsive & Mobile-First Build</li>
+                        <li><i class="fas fa-check"></i> SEO Optimization</li>
+                        <li><i class="fas fa-check"></i> Domain & Hosting Setup</li>
+                        <li><i class="fas fa-check"></i> Ongoing Support & Maintenance</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline">Start Your Website</a>
+                </div>
+            </div>
+
+            <div class="service-full reverse reveal">
+                <div class="sf-img">
+                    <img src="https://picsum.photos/700/500?random=44" alt="Digital Marketing">
+                    <div class="sf-num">04</div>
+                </div>
+                <div class="sf-content">
+                    <i class="fas fa-bullhorn"></i>
+                    <div class="section-label">Service 04</div>
+                    <h2>Digital <em>Marketing</em></h2>
+                    <div class="divider"></div>
+                    <p>Visibility. Reach. Growth. Our data-driven digital marketing strategies are designed to put your
+                        brand in front of the right people at the right time, delivering measurable results and lasting
+                        impact.</p>
+                    <ul class="sf-features">
+                        <li><i class="fas fa-check"></i> Google Ads & PPC Campaigns</li>
+                        <li><i class="fas fa-check"></i> SEO & Content Strategy</li>
+                        <li><i class="fas fa-check"></i> Email Marketing Automation</li>
+                        <li><i class="fas fa-check"></i> Analytics & Performance Reporting</li>
+                        <li><i class="fas fa-check"></i> Brand Strategy & Identity</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline">Grow My Brand</a>
+                </div>
+            </div>
+
+            <div class="service-full reveal">
+                <div class="sf-img">
+                    <img src="https://picsum.photos/700/500?random=45" alt="Social Media">
+                    <div class="sf-num">05</div>
+                </div>
+                <div class="sf-content">
+                    <i class="fas fa-hashtag"></i>
+                    <div class="section-label">Service 05</div>
+                    <h2>Social Media <em>Marketing</em></h2>
+                    <div class="divider"></div>
+                    <p>In a world driven by content, standing out is everything. We create scroll-stopping social
+                        content, manage your profiles with strategic precision, and build engaged communities around
+                        your brand.</p>
+                    <ul class="sf-features">
+                        <li><i class="fas fa-check"></i> Content Creation & Strategy</li>
+                        <li><i class="fas fa-check"></i> Profile Management (Instagram, Facebook)</li>
+                        <li><i class="fas fa-check"></i> Reels & Story Production</li>
+                        <li><i class="fas fa-check"></i> Influencer Collaboration</li>
+                        <li><i class="fas fa-check"></i> Monthly Performance Reports</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline">Boost My Socials</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Our Process -->
+    <section class="section section-alt">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:60px;" class="reveal">
+                <div class="section-label" style="justify-content:center;">How We Work</div>
+                <h2 class="section-title">Our <em>Process</em></h2>
+            </div>
+            <div class="process-grid reveal">
+                <div class="process-step">
+                    <span class="p-num">01</span>
+                    <i class="fas fa-comments"></i>
+                    <h3>Discover</h3>
+                    <p>We start with a deep consultation to understand your vision, goals, and requirements.</p>
+                </div>
+                <div class="process-step">
+                    <span class="p-num">02</span>
+                    <i class="fas fa-pencil-ruler"></i>
+                    <h3>Plan</h3>
+                    <p>A detailed creative brief and project plan is built before any work begins.</p>
+                </div>
+                <div class="process-step">
+                    <span class="p-num">03</span>
+                    <i class="fas fa-magic"></i>
+                    <h3>Create</h3>
+                    <p>Our team executes with precision — shooting, editing, building, and refining.</p>
+                </div>
+                <div class="process-step">
+                    <span class="p-num">04</span>
+                    <i class="fas fa-paper-plane"></i>
+                    <h3>Deliver</h3>
+                    <p>Polished deliverables handed over on time, followed by full support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid container">
+            <div class="footer-brand">
+                <div class="logo">WORLD<span>.</span></div>
+                <p>Premium Photography, Videography & Digital Experiences.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Pages</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>More</h4>
+                <ul>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:hello@worldagency.com">hello@worldagency.com</a></li>
+                    <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+                    <li><a href="#">Hyderabad, Telangana</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 World Creative Agency. All Rights Reserved.</p>
+            <p>Crafted with <i class="fas fa-heart" style="color:var(--accent)"></i> in Hyderabad</p>
+        </div>
+    </footer>
+
+    <a href="#" class="scroll-top"><i class="fas fa-arrow-up"></i></a>
+    <a href="https://wa.me/919170055886" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script src="script.js"></script>
+</body>
+
+</html>

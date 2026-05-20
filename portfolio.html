@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | World Creative Agency</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 60px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 10px 28px;
+            border-radius: 2px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+
+        .masonry-grid {
+            columns: 3;
+            column-gap: 16px;
+        }
+
+        .portfolio-item {
+            break-inside: avoid;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 60%);
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 28px;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .po-cat {
+            font-size: 0.68rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .portfolio-overlay h3 {
+            font-size: 1.3rem;
+            color: #fff;
+        }
+
+        @media(max-width:991px) {
+            .masonry-grid {
+                columns: 2;
+            }
+        }
+
+        @media(max-width:576px) {
+            .masonry-grid {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loader">
+        <div class="l-word">PORTFOLIO</div>
+        <div class="l-line"></div>
+    </div>
+
+    <header id="header">
+        <div class="logo">WORLD<span>.</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger"><i class="fas fa-bars"></i></div>
+    </header>
+
+    <div class="page-hero" style="background:url('https://picsum.photos/1920/600?random=50') center/cover;">
+        <div
+            style="position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,0.95) 50%,rgba(8,8,8,0.6))">
+        </div>
+        <div class="hero-bg-text">WORK</div>
+        <div class="page-hero-content">
+            <div class="breadcrumb">Our Work</div>
+            <h1>Featured <em>Portfolio</em></h1>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:50px;" class="reveal">
+                <div class="section-label" style="justify-content:center;">Explore</div>
+                <h2 class="section-title">Stories We've <em>Told</em></h2>
+                <div class="divider divider-center"></div>
+                <p class="section-desc" style="margin:0 auto;">A curated selection of our finest work across
+                    photography, videography, and digital.</p>
+            </div>
+            <div class="filter-bar reveal">
+                <button class="filter-btn active" data-filter="all">All Work</button>
+                <button class="filter-btn" data-filter="wedding">Wedding</button>
+                <button class="filter-btn" data-filter="events">Events</button>
+                <button class="filter-btn" data-filter="videos">Cinematic Videos</button>
+            </div>
+            <div class="masonry-grid reveal" id="portfolio-gallery"></div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" src="" alt="Portfolio Image">
+    </div>
+
+    <!-- CTA -->
+    <section class="section section-alt">
+        <div class="container" style="text-align:center;">
+            <div class="reveal">
+                <div class="section-label" style="justify-content:center;">Like What You See?</div>
+                <h2 class="section-title">Let's Create Your <em>Story</em></h2>
+                <div class="divider divider-center"></div>
+                <a href="contact.html" class="btn btn-primary">Start a Project <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid container">
+            <div class="footer-brand">
+                <div class="logo">WORLD<span>.</span></div>
+                <p>Premium Photography, Videography & Digital Experiences.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Pages</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>More</h4>
+                <ul>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:hello@worldagency.com">hello@worldagency.com</a></li>
+                    <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+                    <li><a href="#">Hyderabad, Telangana</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 World Creative Agency. All Rights Reserved.</p>
+            <p>Crafted with <i class="fas fa-heart" style="color:var(--accent)"></i> in Hyderabad</p>
+        </div>
+    </footer>
+
+    <a href="#" class="scroll-top"><i class="fas fa-arrow-up"></i></a>
+    <a href="https://wa.me/919170055886" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script src="script.js"></script>
+</body>
+
+</html>

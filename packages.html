@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packages | World Creative Agency</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 2px;
+            padding: 48px 36px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .pricing-card.featured {
+            background: linear-gradient(160deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.02));
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .pricing-card.featured:hover {
+            transform: translateY(-8px);
+        }
+
+        .badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: #000;
+            padding: 5px 20px;
+            border-radius: 2px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .pc-icon {
+            width: 56px;
+            height: 56px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .pc-icon i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .pc-name {
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .pc-title {
+            font-size: 1.4rem;
+            margin-bottom: 24px;
+        }
+
+        .pc-price {
+            margin: 28px 0;
+            padding: 28px 0;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .pc-price .amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            color: var(--text-main);
+            line-height: 1;
+        }
+
+        .pc-price .period {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .pc-features {
+            list-style: none;
+            margin: 28px 0 36px;
+        }
+
+        .pc-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .pc-features li i {
+            color: var(--accent);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .pc-features li.muted i {
+            color: var(--text-dim);
+        }
+
+        .pc-features li.muted {
+            color: var(--text-dim);
+            text-decoration: line-through;
+        }
+
+        /* Add-ons */
+        .addons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .addon-item {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 2px;
+            padding: 28px 24px;
+            transition: var(--transition);
+        }
+
+        .addon-item:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .addon-item i {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .addon-item h4 {
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .addon-item .a-price {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .addon-item p {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            margin-top: 6px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .faq-q {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .faq-q:hover {
+            color: var(--accent);
+        }
+
+        .faq-q i {
+            color: var(--accent);
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+
+        .faq-a {
+            display: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            padding-bottom: 24px;
+        }
+
+        .faq-item.open .faq-q i {
+            transform: rotate(45deg);
+        }
+
+        .faq-item.open .faq-a {
+            display: block;
+        }
+
+        @media(max-width:991px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loader">
+        <div class="l-word">PACKAGES</div>
+        <div class="l-line"></div>
+    </div>
+
+    <header id="header">
+        <div class="logo">WORLD<span>.</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger"><i class="fas fa-bars"></i></div>
+    </header>
+
+    <div class="page-hero" style="background:url('https://picsum.photos/1920/600?random=70') center/cover;">
+        <div
+            style="position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,0.95) 50%,rgba(8,8,8,0.6))">
+        </div>
+        <div class="hero-bg-text">PRICING</div>
+        <div class="page-hero-content">
+            <div class="breadcrumb">Investment</div>
+            <h1>Our <em>Packages</em></h1>
+        </div>
+    </div>
+
+    <!-- Pricing -->
+    <section class="section">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:70px;" class="reveal">
+                <div class="section-label" style="justify-content:center;">Transparent Pricing</div>
+                <h2 class="section-title">Choose Your <em>Package</em></h2>
+                <div class="divider divider-center"></div>
+                <p class="section-desc" style="margin:0 auto;">Straightforward pricing with no hidden fees. Every
+                    package is a complete solution designed to deliver maximum value.</p>
+            </div>
+            <div class="pricing-grid">
+
+                <div class="pricing-card reveal">
+                    <div class="pc-icon"><i class="fas fa-camera-retro"></i></div>
+                    <div class="pc-name">Package 01</div>
+                    <div class="pc-title">Photography & Videography</div>
+                    <div class="pc-price">
+                        <div class="amount">₹15,000</div>
+                        <div class="period">per month / event</div>
+                    </div>
+                    <ul class="pc-features">
+                        <li><i class="fas fa-check"></i> Premium Event Coverage</li>
+                        <li><i class="fas fa-check"></i> Cinematic Highlights Video</li>
+                        <li><i class="fas fa-check"></i> Professional Color Grading</li>
+                        <li><i class="fas fa-check"></i> Social Media Reels (3x)</li>
+                        <li><i class="fas fa-check"></i> 200+ Edited Photos</li>
+                        <li><i class="fas fa-check"></i> Online Gallery Delivery</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline"
+                        style="width:100%;text-align:center;justify-content:center;">Book This Package</a>
+                </div>
+
+                <div class="pricing-card featured reveal">
+                    <div class="badge">Most Popular</div>
+                    <div class="pc-icon"><i class="fas fa-crown"></i></div>
+                    <div class="pc-name">Package 02</div>
+                    <div class="pc-title">Full Creative Suite</div>
+                    <div class="pc-price">
+                        <div class="amount">₹30,000</div>
+                        <div class="period">per month</div>
+                    </div>
+                    <ul class="pc-features">
+                        <li><i class="fas fa-check"></i> Everything in Package 01</li>
+                        <li><i class="fas fa-check"></i> Custom Website Development</li>
+                        <li><i class="fas fa-check"></i> SEO Optimization</li>
+                        <li><i class="fas fa-check"></i> Digital Marketing Setup</li>
+                        <li><i class="fas fa-check"></i> Social Media Management</li>
+                        <li><i class="fas fa-check"></i> Monthly Analytics Report</li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary"
+                        style="width:100%;text-align:center;justify-content:center;">Get Started <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="pricing-card reveal">
+                    <div class="pc-icon"><i class="fas fa-laptop-code"></i></div>
+                    <div class="pc-name">Package 03</div>
+                    <div class="pc-title">Website Development</div>
+                    <div class="pc-price">
+                        <div class="amount">₹20,000</div>
+                        <div class="period">one-time / monthly</div>
+                    </div>
+                    <ul class="pc-features">
+                        <li><i class="fas fa-check"></i> Fully Responsive Design</li>
+                        <li><i class="fas fa-check"></i> Custom UI/UX</li>
+                        <li><i class="fas fa-check"></i> Domain & Hosting Setup</li>
+                        <li><i class="fas fa-check"></i> SEO Foundation</li>
+                        <li><i class="fas fa-check"></i> Contact Form Integration</li>
+                        <li><i class="fas fa-check"></i> 1 Month Free Support</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline"
+                        style="width:100%;text-align:center;justify-content:center;">Book This Package</a>
+                </div>
+
+            </div>
+            <p style="text-align:center;color:var(--text-muted);font-size:0.82rem;margin-top:40px;" class="reveal">All
+                prices are exclusive of GST. Custom packages available on request. <a href="contact.html"
+                    style="color:var(--accent)">Contact us</a> for a personalized quote.</p>
+        </div>
+    </section>
+
+    <!-- Add-ons -->
+    <section class="section section-alt">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:60px;" class="reveal">
+                <div class="section-label" style="justify-content:center;">Optional</div>
+                <h2 class="section-title">Add-On <em>Services</em></h2>
+            </div>
+            <div class="addons-grid">
+                <div class="addon-item reveal"><i class="fas fa-drone"></i>
+                    <h4>Drone Coverage</h4><span class="a-price">₹5,000</span>
+                    <p>Stunning aerial footage for events and locations.</p>
+                </div>
+                <div class="addon-item reveal"><i class="fas fa-portrait"></i>
+                    <h4>Extra Photo Album</h4><span class="a-price">₹3,000</span>
+                    <p>Premium printed photo album, 50 pages.</p>
+                </div>
+                <div class="addon-item reveal"><i class="fas fa-users"></i>
+                    <h4>Extra Videographer</h4><span class="a-price">₹4,000</span>
+                    <p>Second camera operator for full event coverage.</p>
+                </div>
+                <div class="addon-item reveal"><i class="fas fa-subtitles"></i>
+                    <h4>Same-Day Edit</h4><span class="a-price">₹8,000</span>
+                    <p>Short cinematic edit delivered on the event day.</p>
+                </div>
+                <div class="addon-item reveal"><i class="fas fa-share-nodes"></i>
+                    <h4>Extra Social Posts</h4><span class="a-price">₹2,000</span>
+                    <p>10 additional branded social media posts/month.</p>
+                </div>
+                <div class="addon-item reveal"><i class="fas fa-magnifying-glass-chart"></i>
+                    <h4>SEO Audit</h4><span class="a-price">₹6,000</span>
+                    <p>Comprehensive website SEO audit & action plan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <div class="container" style="max-width:760px;">
+            <div style="text-align:center;margin-bottom:60px;" class="reveal">
+                <div class="section-label" style="justify-content:center;">Questions</div>
+                <h2 class="section-title">Frequently <em>Asked</em></h2>
+            </div>
+            <div class="reveal">
+                <div class="faq-item">
+                    <div class="faq-q">How do I book a package? <i class="fas fa-plus"></i></div>
+                    <div class="faq-a">Simply reach out via our Contact page or WhatsApp. We'll schedule a free
+                        consultation call to understand your needs and finalize the package.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Can I customize a package? <i class="fas fa-plus"></i></div>
+                    <div class="faq-a">Absolutely. Every project is unique and we're happy to tailor packages to your
+                        specific requirements and budget. Just get in touch.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">How long does delivery take? <i class="fas fa-plus"></i></div>
+                    <div class="faq-a">Photography galleries are typically delivered within 7–14 days. Video edits take
+                        14–21 days. Rush delivery is available at an additional cost.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">What is the payment structure? <i class="fas fa-plus"></i></div>
+                    <div class="faq-a">We require a 30% advance to confirm the booking, with the balance due on
+                        delivery. Bank transfer and UPI accepted.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Do you travel for destination events? <i class="fas fa-plus"></i></div>
+                    <div class="faq-a">Yes! We love destination projects. Travel and accommodation costs are billed
+                        separately. Contact us for a custom quote.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid container">
+            <div class="footer-brand">
+                <div class="logo">WORLD<span>.</span></div>
+                <p>Premium Photography, Videography & Digital Experiences.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Pages</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>More</h4>
+                <ul>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:hello@worldagency.com">hello@worldagency.com</a></li>
+                    <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+                    <li><a href="#">Hyderabad, Telangana</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 World Creative Agency. All Rights Reserved.</p>
+            <p>Crafted with <i class="fas fa-heart" style="color:var(--accent)"></i> in Hyderabad</p>
+        </div>
+    </footer>
+
+    <a href="#" class="scroll-top"><i class="fas fa-arrow-up"></i></a>
+    <a href="https://wa.me/919170055886" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script src="script.js"></script>
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-q').forEach(q => {
+            q.addEventListener('click', () => {
+                const item = q.parentElement;
+                item.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+
+</html>

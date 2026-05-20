@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team | World Creative Agency</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 2px;
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .team-card:hover {
+            border-color: rgba(212, 175, 55, 0.35);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .tc-img {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tc-img img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .team-card:hover .tc-img img {
+            transform: scale(1.04);
+        }
+
+        .tc-img .tc-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 60%);
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+        }
+
+        .team-card:hover .tc-overlay {
+            opacity: 1;
+        }
+
+        .tc-social {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tc-social a {
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .tc-social a:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #000;
+        }
+
+        .tc-info {
+            padding: 28px;
+        }
+
+        .tc-role {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .tc-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .tc-info p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.8;
+        }
+
+        .tc-skills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .tc-skill {
+            font-size: 0.68rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border: 1px solid var(--glass-border);
+            color: var(--text-dim);
+            border-radius: 2px;
+        }
+
+        /* Join Banner */
+        .join-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.03));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 2px;
+            padding: 60px 40px;
+            text-align: center;
+            grid-column: 1/-1;
+        }
+
+        .join-card h3 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .join-card p {
+            color: var(--text-muted);
+            max-width: 460px;
+            margin: 0 auto 32px;
+        }
+
+        @media(max-width:768px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loader">
+        <div class="l-word">TEAM</div>
+        <div class="l-line"></div>
+    </div>
+
+    <header id="header">
+        <div class="logo">WORLD<span>.</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger"><i class="fas fa-bars"></i></div>
+    </header>
+
+    <div class="page-hero" style="background:url('https://picsum.photos/1920/600?random=60') center/cover;">
+        <div
+            style="position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,0.95) 50%,rgba(8,8,8,0.6))">
+        </div>
+        <div class="hero-bg-text">TEAM</div>
+        <div class="page-hero-content">
+            <div class="breadcrumb">The People</div>
+            <h1>Meet The <em>Team</em></h1>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:70px;" class="reveal">
+                <div class="section-label" style="justify-content:center;">Our People</div>
+                <h2 class="section-title">The Creative <em>Minds</em> Behind World</h2>
+                <div class="divider divider-center"></div>
+                <p class="section-desc" style="margin:0 auto;">Three passionate individuals united by one vision — to
+                    create extraordinary visual experiences.</p>
+            </div>
+            <div class="team-grid">
+
+                <div class="team-card reveal">
+                    <div class="tc-img">
+                        <img src="https://picsum.photos/500/500?random=1" alt="Mr. Abhigyan Gupta">
+                        <div class="tc-overlay">
+                            <div class="tc-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-behance"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tc-info">
+                        <div class="tc-role">Founder & Lead Creative</div>
+                        <h3>Mr. Abhigyan Gupta</h3>
+                        <p>The creative eye behind the lens. Abhigyan brings over 8 years of photographic excellence,
+                            crafting visual masterpieces that tell stories beyond words.</p>
+                        <div class="tc-skills">
+                            <span class="tc-skill">Photography</span>
+                            <span class="tc-skill">Videography</span>
+                            <span class="tc-skill">Color Grading</span>
+                            <span class="tc-skill">Direction</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card reveal">
+                    <div class="tc-img">
+                        <img src="https://picsum.photos/500/500?random=2" alt="Mr. Saif Ibrahim">
+                        <div class="tc-overlay">
+                            <div class="tc-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tc-info">
+                        <div class="tc-role">Digital & Tech Lead</div>
+                        <h3>Mr. Saif Ibrahim</h3>
+                        <p>Spearheading website architecture, tech management, and digital growth. Saif transforms
+                            complex digital challenges into elegant, scalable solutions.</p>
+                        <div class="tc-skills">
+                            <span class="tc-skill">Web Dev</span>
+                            <span class="tc-skill">SEO</span>
+                            <span class="tc-skill">Strategy</span>
+                            <span class="tc-skill">Analytics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card reveal">
+                    <div class="tc-img">
+                        <img src="https://picsum.photos/500/500?random=3" alt="Mr. Abhishek Gupta">
+                        <div class="tc-overlay">
+                            <div class="tc-social">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tc-info">
+                        <div class="tc-role">Marketing Specialist</div>
+                        <h3>Mr. Abhishek Gupta</h3>
+                        <p>Driving brand presence and engaging audiences across all platforms. Abhishek combines
+                            creative storytelling with data-driven marketing for maximum impact.</p>
+                        <div class="tc-skills">
+                            <span class="tc-skill">Social Media</span>
+                            <span class="tc-skill">Content</span>
+                            <span class="tc-skill">Ads</span>
+                            <span class="tc-skill">Branding</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="join-card reveal">
+                    <i class="fas fa-plus-circle"
+                        style="font-size:2rem;color:var(--accent);margin-bottom:16px;display:block;"></i>
+                    <h3>Join Our <em style="color:var(--accent);font-style:italic;">Team</em></h3>
+                    <p>We're always looking for talented creatives who share our passion for visual storytelling. Think
+                        you belong here?</p>
+                    <a href="contact.html" class="btn btn-outline">Get in Touch</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Values -->
+    <section class="section section-alt">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:60px;" class="reveal">
+                <div class="section-label" style="justify-content:center;">Culture</div>
+                <h2 class="section-title">How We <em>Work</em></h2>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;">
+                <div class="glass-card reveal" style="text-align:center;">
+                    <i class="fas fa-fire" style="font-size:2rem;color:var(--accent);margin-bottom:16px;"></i>
+                    <h3 style="font-size:1.2rem;margin-bottom:8px;">Passion</h3>
+                    <p style="color:var(--text-muted);font-size:0.88rem;">Every project is treated like it's our own —
+                        with full creative investment and care.</p>
+                </div>
+                <div class="glass-card reveal" style="text-align:center;">
+                    <i class="fas fa-users" style="font-size:2rem;color:var(--accent);margin-bottom:16px;"></i>
+                    <h3 style="font-size:1.2rem;margin-bottom:8px;">Collaboration</h3>
+                    <p style="color:var(--text-muted);font-size:0.88rem;">We work as a tight-knit unit, combining our
+                        strengths to deliver exceptional results.</p>
+                </div>
+                <div class="glass-card reveal" style="text-align:center;">
+                    <i class="fas fa-lightbulb" style="font-size:2rem;color:var(--accent);margin-bottom:16px;"></i>
+                    <h3 style="font-size:1.2rem;margin-bottom:8px;">Innovation</h3>
+                    <p style="color:var(--text-muted);font-size:0.88rem;">We stay ahead of trends to offer you the
+                        freshest creative solutions.</p>
+                </div>
+                <div class="glass-card reveal" style="text-align:center;">
+                    <i class="fas fa-medal" style="font-size:2rem;color:var(--accent);margin-bottom:16px;"></i>
+                    <h3 style="font-size:1.2rem;margin-bottom:8px;">Excellence</h3>
+                    <p style="color:var(--text-muted);font-size:0.88rem;">Good enough is never good enough. We pursue
+                        perfection in every deliverable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid container">
+            <div class="footer-brand">
+                <div class="logo">WORLD<span>.</span></div>
+                <p>Premium Photography, Videography & Digital Experiences.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Pages</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>More</h4>
+                <ul>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:hello@worldagency.com">hello@worldagency.com</a></li>
+                    <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+                    <li><a href="#">Hyderabad, Telangana</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 World Creative Agency. All Rights Reserved.</p>
+            <p>Crafted with <i class="fas fa-heart" style="color:var(--accent)"></i> in Hyderabad</p>
+        </div>
+    </footer>
+
+    <a href="#" class="scroll-top"><i class="fas fa-arrow-up"></i></a>
+    <a href="https://wa.me/919170055886" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script src="script.js"></script>
+</body>
+
+</html>

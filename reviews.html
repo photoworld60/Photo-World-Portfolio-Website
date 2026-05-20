@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews | World Creative Agency</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Rating Summary */
+        .rating-summary {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 60px;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 2px;
+            padding: 60px;
+            margin-bottom: 70px;
+        }
+
+        .rs-score {
+            text-align: center;
+        }
+
+        .rs-score .big {
+            font-family: 'Playfair Display', serif;
+            font-size: 7rem;
+            line-height: 1;
+            color: var(--accent);
+        }
+
+        .rs-score .stars {
+            color: var(--accent);
+            font-size: 1.4rem;
+            margin: 8px 0;
+            letter-spacing: 4px;
+        }
+
+        .rs-score p {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+        }
+
+        .rs-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .rs-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .rs-bar-row .lbl {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            width: 36px;
+            text-align: right;
+        }
+
+        .rs-bar-row .stars-sm {
+            color: var(--accent);
+            font-size: 0.72rem;
+            width: 60px;
+        }
+
+        .bar-track {
+            flex: 1;
+            height: 6px;
+            background: var(--glass-border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 3px;
+            transition: width 1.2s ease;
+        }
+
+        .rs-bar-row .pct {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            width: 36px;
+        }
+
+        /* Reviews Grid */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 2px;
+            padding: 36px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .review-card:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateY(-6px);
+        }
+
+        .review-card::before {
+            content: '\201C';
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            line-height: 1;
+            color: rgba(212, 175, 55, 0.1);
+            position: absolute;
+            top: 10px;
+            right: 24px;
+        }
+
+        .rc-stars {
+            color: var(--accent);
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .rc-text {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.85;
+            font-style: italic;
+            margin-bottom: 28px;
+        }
+
+        .rc-client {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .rc-client img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .rc-client h4 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .rc-client span {
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .rc-tag {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            font-size: 0.62rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border: 1px solid var(--glass-border);
+            color: var(--text-dim);
+            border-radius: 2px;
+        }
+
+        /* Featured Testimonial */
+        .featured-testimonial {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.02));
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 2px;
+            padding: 70px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-testimonial .big-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            line-height: 1.7;
+            color: var(--text-main);
+            font-style: italic;
+            margin: 28px 0;
+        }
+
+        .featured-testimonial .ft-star {
+            color: var(--accent);
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+        }
+
+        /* Stats Bar */
+        .satisfaction-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--glass-border);
+            border: 1px solid var(--glass-border);
+            border-radius: 2px;
+        }
+
+        .sb-item {
+            background: var(--bg-dark);
+            padding: 36px 20px;
+            text-align: center;
+        }
+
+        .sb-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .sb-lbl {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        @media(max-width:991px) {
+            .rating-summary {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 40px;
+            }
+
+            .featured-testimonial {
+                padding: 40px 30px;
+            }
+
+            .satisfaction-bar {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:576px) {
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loader">
+        <div class="l-word">REVIEWS</div>
+        <div class="l-line"></div>
+    </div>
+
+    <header id="header">
+        <div class="logo">WORLD<span>.</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger"><i class="fas fa-bars"></i></div>
+    </header>
+
+    <div class="page-hero" style="background:url('https://picsum.photos/1920/600?random=80') center/cover;">
+        <div
+            style="position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,0.95) 50%,rgba(8,8,8,0.6))">
+        </div>
+        <div class="hero-bg-text">REVIEWS</div>
+        <div class="page-hero-content">
+            <div class="breadcrumb">Testimonials</div>
+            <h1>Client <em>Reviews</em></h1>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+
+            <!-- Rating Summary -->
+            <div class="rating-summary reveal">
+                <div class="rs-score">
+                    <div class="big">4.9</div>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p>150+ Reviews</p>
+                </div>
+                <div class="rs-bars">
+                    <div class="rs-bar-row"><span class="lbl">5</span><span class="stars-sm"><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:88%"></div>
+                        </div><span class="pct">88%</span>
+                    </div>
+                    <div class="rs-bar-row"><span class="lbl">4</span><span class="stars-sm"><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="far fa-star"></i></span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:9%"></div>
+                        </div><span class="pct">9%</span>
+                    </div>
+                    <div class="rs-bar-row"><span class="lbl">3</span><span class="stars-sm"><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="far fa-star"></i><i class="far fa-star"></i></span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:2%"></div>
+                        </div><span class="pct">2%</span>
+                    </div>
+                    <div class="rs-bar-row"><span class="lbl">2</span><span class="stars-sm"><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i
+                                class="far fa-star"></i><i class="far fa-star"></i></span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:1%"></div>
+                        </div><span class="pct">1%</span>
+                    </div>
+                    <div class="rs-bar-row"><span class="lbl">1</span><span class="stars-sm"><i
+                                class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i
+                                class="far fa-star"></i><i class="far fa-star"></i></span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:0%"></div>
+                        </div><span class="pct">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Testimonial -->
+            <div class="featured-testimonial reveal">
+                <div class="ft-star"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                        class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="big-quote">"Working with World Creative Agency transformed how we present our brand. Their
+                    cinematic approach to photography and their web design expertise gave us a digital presence that
+                    truly stands out. The team's passion and professionalism is unmatched."</p>
+                <div class="rc-client" style="justify-content:center;">
+                    <img src="https://picsum.photos/100/100?random=80" alt="Client">
+                    <div style="text-align:left;">
+                        <h4>Vikram & Ananya Sharma</h4><span>Wedding Clients, Mumbai</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Grid -->
+            <div class="reviews-grid" style="margin-top:50px;">
+                <div class="review-card reveal">
+                    <span class="rc-tag">Wedding</span>
+                    <div class="rc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="rc-text">"The cinematic quality of their work is unmatched. They handled our wedding
+                        beautifully and captured every emotion. Our highlight film made us cry happy tears!"</p>
+                    <div class="rc-client"><img src="https://picsum.photos/100/100?random=4" alt="Client">
+                        <div>
+                            <h4>Rahul & Priya</h4><span>Newlyweds, Hyderabad</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <span class="rc-tag">Web Development</span>
+                    <div class="rc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="rc-text">"Saif and the team built us a stunning website from scratch. Clean, fast, and
+                        beautifully designed. Our inquiries doubled in the first month after launch!"</p>
+                    <div class="rc-client"><img src="https://picsum.photos/100/100?random=5" alt="Client">
+                        <div>
+                            <h4>Ritu Menon</h4><span>Restaurant Owner, Bengaluru</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <span class="rc-tag">Corporate Event</span>
+                    <div class="rc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="rc-text">"Absolutely professional from start to finish. The event photography was flawless
+                        and delivered faster than expected. Will definitely hire them for our next conference."</p>
+                    <div class="rc-client"><img src="https://picsum.photos/100/100?random=6" alt="Client">
+                        <div>
+                            <h4>Arjun Kapoor</h4><span>Startup Founder, Pune</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <span class="rc-tag">Digital Marketing</span>
+                    <div class="rc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="rc-text">"Our social media presence was practically nonexistent before World. Within 3
+                        months of working together, our Instagram grew by 5K followers and our bookings tripled!"</p>
+                    <div class="rc-client"><img src="https://picsum.photos/100/100?random=7" alt="Client">
+                        <div>
+                            <h4>Sneha Reddy</h4><span>Fashion Boutique, Hyderabad</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <span class="rc-tag">Pre-Wedding</span>
+                    <div class="rc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="rc-text">"Abhigyan has an incredible eye for detail. Our pre-wedding shoot was a dream —
+                        he made us feel completely comfortable and the results were breathtaking magazine-quality
+                        photos."</p>
+                    <div class="rc-client"><img src="https://picsum.photos/100/100?random=8" alt="Client">
+                        <div>
+                            <h4>Meera & Karthik</h4><span>Chennai</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <span class="rc-tag">Brand Video</span>
+                    <div class="rc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="rc-text">"The brand video they produced for us tells our story perfectly. Incredibly
+                        creative direction and editing. Everyone who watches it immediately feels the emotion we wanted
+                        to convey."</p>
+                    <div class="rc-client"><img src="https://picsum.photos/100/100?random=9" alt="Client">
+                        <div>
+                            <h4>Nikhil Shah</h4><span>NGO Director, Hyderabad</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Satisfaction Stats -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="satisfaction-bar reveal">
+                <div class="sb-item">
+                    <div class="sb-num">98%</div>
+                    <div class="sb-lbl">Client Satisfaction</div>
+                </div>
+                <div class="sb-item">
+                    <div class="sb-num">150+</div>
+                    <div class="sb-lbl">Happy Clients</div>
+                </div>
+                <div class="sb-item">
+                    <div class="sb-num">500+</div>
+                    <div class="sb-lbl">Projects Delivered</div>
+                </div>
+                <div class="sb-item">
+                    <div class="sb-num">100%</div>
+                    <div class="sb-lbl">On-Time Delivery</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+        <div class="container" style="text-align:center;">
+            <div class="reveal">
+                <div class="section-label" style="justify-content:center;">Your Turn</div>
+                <h2 class="section-title">Become Our Next <em>Happy Client</em></h2>
+                <div class="divider divider-center"></div>
+                <p class="section-desc" style="margin:0 auto 40px;">Join 150+ satisfied clients who trusted us with
+                    their most important visual moments.</p>
+                <a href="contact.html" class="btn btn-primary">Start Your Project <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid container">
+            <div class="footer-brand">
+                <div class="logo">WORLD<span>.</span></div>
+                <p>Premium Photography, Videography & Digital Experiences.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Pages</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>More</h4>
+                <ul>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="packages.html">Packages</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:hello@worldagency.com">hello@worldagency.com</a></li>
+                    <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+                    <li><a href="#">Hyderabad, Telangana</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 World Creative Agency. All Rights Reserved.</p>
+            <p>Crafted with <i class="fas fa-heart" style="color:var(--accent)"></i> in Hyderabad</p>
+        </div>
+    </footer>
+
+    <a href="#" class="scroll-top"><i class="fas fa-arrow-up"></i></a>
+    <a href="https://wa.me/919170055886" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script src="script.js"></script>
+</body>
+
+</html>
