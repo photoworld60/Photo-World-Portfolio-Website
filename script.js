@@ -1,72 +1,152 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     /* =========================================
-       1. Loader (Fixed with Safety Fallback)
+       1. Custom Liquid Cursor (Desktop Only)
        ========================================= */
-    const loader = document.getElementById("loader");
-    if (loader) {
-        let loaderHidden = false;
+    if (window.innerWidth > 768) {
+        const cursorDot = document.createElement("div");
+        cursorDot.classList.add("cursor-dot");
+        const cursorRing = document.createElement("div");
+        cursorRing.classList.add("cursor-ring");
+        document.body.appendChild(cursorDot);
+        document.body.appendChild(cursorRing);
 
-        const hideLoader = () => {
-            if (loaderHidden) return; // Prevent running twice
-            loaderHidden = true;
+        let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+        let ringX = mouseX, ringY = mouseY;
 
-            loader.style.opacity = "0";
-            setTimeout(() => {
-                loader.style.display = "none";
-            }, 600);
+        window.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+        });
+
+        const renderCursor = () => {
+            // Smooth following logic for the outer ring
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+            cursorRing.style.transform = `translate(${ringX}px, ${ringY}px)`;
+            requestAnimationFrame(renderCursor);
         };
+        requestAnimationFrame(renderCursor);
 
-        // Try to hide when everything (including images) loads
-        window.addEventListener("load", hideLoader);
-
-        // SAFETY FALLBACK: If images are taking too long (e.g., picsum.photos is slow),
-        // force the loader to hide after 1.5 seconds anyway.
-        setTimeout(hideLoader, 1500);
+        // Hover Effect on Links & Buttons
+        const interactables = document.querySelectorAll("a, button, .portfolio-item, .glass-card, .btn");
+        interactables.forEach(el => {
+            el.addEventListener("mouseenter", () => cursorRing.classList.add("hovered"));
+            el.addEventListener("mouseleave", () => cursorRing.classList.remove("hovered"));
+        });
     }
 
     /* =========================================
-       2. Header & Mobile Menu & Scroll Top
+       2. Magnetic Buttons Effect
        ========================================= */
-    const header = document.getElementById("header");
-    const hamburger = document.querySelector(".hamburger");
-    const navLinks = document.querySelector(".nav-links");
-    const scrollTopBtn = document.querySelector(".scroll-top");
-
-    // Scroll Effects
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > 50) {
-            header.classList.add("scrolled");
-        } else {
-            header.classList.remove("scrolled");
-        }
-
-        if (window.scrollY > 500) {
-            scrollTopBtn.classList.add("visible");
-        } else {
-            scrollTopBtn.classList.remove("visible");
-        }
+    const magnetButtons = document.querySelectorAll('.btn');
+    magnetButtons.forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+            btn.style.transform = `translate(0px, 0px)`;
+        });
     });
 
-    // Mobile Menu Toggle
-    if (hamburger) {
-        hamburger.addEventListener("click", () => {
-            navLinks.classList.toggle("active");
-            const icon = hamburger.querySelector("i");
-            if (navLinks.classList.contains("active")) {
-                icon.classList.remove("fa-bars");
-                icon.classList.add("fa-times");
+    /* =========================================
+       3. 3D Glass Card Tilt Effect
+       ========================================= */
+    const tiltCards = document.querySelectorAll('.glass-card, .service-item, .pricing-card, .team-card, .review-card, .addon-item');
+    tiltCards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            // Calculate tilt angles (max 10 degrees)
+            const rotateX = ((y - centerY) / centerY) * -10;
+            const rotateY = ((x - centerX) / centerX) * 10;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)`;
+        });
+    });
+
+    /* =========================================
+       4. Dark / Light Mode Toggle
+       ========================================= */
+    const themeToggle = document.getElementById("theme-toggle");
+    const body = document.body;
+    const savedTheme = localStorage.getItem("world_theme");
+
+    if (savedTheme === "light") {
+        body.classList.add("light-mode");
+        if (themeToggle) themeToggle.classList.replace("fa-sun", "fa-moon");
+    }
+
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+            body.classList.toggle("light-mode");
+            if (body.classList.contains("light-mode")) {
+                localStorage.setItem("world_theme", "light");
+                themeToggle.classList.replace("fa-sun", "fa-moon");
             } else {
-                icon.classList.remove("fa-times");
-                icon.classList.add("fa-bars");
+                localStorage.setItem("world_theme", "dark");
+                themeToggle.classList.replace("fa-moon", "fa-sun");
             }
         });
     }
 
-    // Active Navigation Link
+    /* =========================================
+       5. Safe Loader
+       ========================================= */
+    const loader = document.getElementById("loader");
+    if (loader) {
+        let loaderHidden = false;
+        const hideLoader = () => {
+            if (loaderHidden) return;
+            loaderHidden = true;
+            loader.style.opacity = "0";
+            setTimeout(() => { loader.style.display = "none"; }, 800);
+        };
+        window.addEventListener("load", hideLoader);
+        setTimeout(hideLoader, 1500); // Failsafe
+    }
+
+    /* =========================================
+       6. Header, Mobile Menu & Parallax
+       ========================================= */
+    const header = document.getElementById("header");
+    const hamburger = document.querySelector(".hamburger");
+    const navLinks = document.querySelector(".nav-links");
+    const heroBg = document.querySelector(".hero");
+    const pageHeroBg = document.querySelector(".page-hero");
+
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) header.classList.add("scrolled");
+        else header.classList.remove("scrolled");
+
+        // Subtle Parallax
+        if (heroBg) heroBg.style.backgroundPositionY = (window.scrollY * 0.4) + "px";
+        if (pageHeroBg) pageHeroBg.style.backgroundPositionY = (window.scrollY * 0.4) + "px";
+    });
+
+    if (hamburger) {
+        hamburger.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+            const icon = hamburger.querySelector("i");
+            icon.classList.toggle("fa-bars");
+            icon.classList.toggle("fa-times");
+        });
+    }
+
+    // Active Navigation
     const currentPath = window.location.pathname.split('/').pop();
-    const navItems = document.querySelectorAll('.nav-links a');
-    navItems.forEach(link => {
+    document.querySelectorAll('.nav-links a').forEach(link => {
         const linkPath = link.getAttribute('href');
         if (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html')) {
             link.classList.add('active');
@@ -74,40 +154,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     /* =========================================
-       3. Scroll Reveal Animations
+       7. Scroll Reveal Animations
        ========================================= */
-    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-
-    const revealOptions = {
-        threshold: 0.15,
-        rootMargin: "0px 0px -50px 0px"
-    };
-
     const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
-                observer.unobserve(entry.target); // Run once
+                observer.unobserve(entry.target);
             }
         });
-    }, revealOptions);
+    }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
 
-    revealElements.forEach(el => revealObserver.observe(el));
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
 
     /* =========================================
-       4. Number Counters
+       8. Smooth Number Counters
        ========================================= */
-    const counters = document.querySelectorAll('.counter');
     let counted = false;
-
+    const counters = document.querySelectorAll('.counter');
     const counterObserver = new IntersectionObserver((entries) => {
         if (entries[0].isIntersecting && !counted) {
             counted = true;
             counters.forEach(counter => {
                 const target = +counter.getAttribute('data-target');
-                const duration = 2000; // 2 seconds
-                const increment = target / (duration / 16); // 60fps
-
+                const increment = target / 100;
                 let current = 0;
                 const updateCounter = () => {
                     current += increment;
@@ -115,23 +185,45 @@ document.addEventListener("DOMContentLoaded", () => {
                         counter.innerText = Math.ceil(current);
                         requestAnimationFrame(updateCounter);
                     } else {
-                        counter.innerText = target + (target >= 500 ? '+' : ''); // Add + for big numbers
+                        counter.innerText = target + (target >= 500 ? '+' : '');
                     }
                 };
                 updateCounter();
             });
         }
     }, { threshold: 0.5 });
+    if (counters.length > 0) counterObserver.observe(counters[0]);
 
-    if (counters.length > 0) {
-        counterObserver.observe(counters[0]);
+    /* =========================================
+       9. Contact Form (WhatsApp Integration)
+       ========================================= */
+    const contactForm = document.getElementById("contactForm");
+    if (contactForm) {
+        contactForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            try {
+                const name = document.getElementById("name") ? document.getElementById("name").value : "N/A";
+                const email = document.getElementById("email") ? document.getElementById("email").value : "N/A";
+                const phone = document.getElementById("phone") ? document.getElementById("phone").value : "N/A";
+                const service = document.getElementById("service") ? document.getElementById("service").value : "N/A";
+                const subject = document.getElementById("subject") ? document.getElementById("subject").value : "N/A";
+                const message = document.getElementById("message") ? document.getElementById("message").value : "N/A";
+
+                const waText = `*New Website Inquiry!* 🚀%0A%0A*Name:* ${name}%0A*Email:* ${email}%0A*Phone:* ${phone}%0A*Service:* ${service}%0A*Subject:* ${subject}%0A*Message:* ${message}`;
+                const waNumber = "919170055886";
+
+                window.open(`https://wa.me/${waNumber}?text=${waText}`, '_blank');
+                contactForm.reset();
+            } catch (error) {
+                alert("Please fill all required fields correctly.");
+            }
+        });
     }
 
     /* =========================================
-       5. Portfolio Generator & Filter
+       10. Portfolio Filtering & Lightbox
        ========================================= */
     const portfolioGallery = document.getElementById("portfolio-gallery");
-
     const portfolioData = [
         { cat: "wedding", title: "Royal Palace Wedding", img: "https://picsum.photos/600/800?random=101" },
         { cat: "events", title: "Tech Summit 2025", img: "https://picsum.photos/600/500?random=102" },
@@ -149,136 +241,44 @@ document.addEventListener("DOMContentLoaded", () => {
             portfolioGallery.innerHTML = "";
             portfolioData.forEach(item => {
                 if (filter === "all" || item.cat === filter) {
-                    const html = `
-                        <div class="portfolio-item">
+                    portfolioGallery.insertAdjacentHTML("beforeend", `
+                        <div class="portfolio-item reveal active">
                             <img src="${item.img}" alt="${item.title}">
                             <div class="portfolio-overlay">
                                 <span class="po-cat">${item.cat}</span>
                                 <h3>${item.title}</h3>
                             </div>
                         </div>
-                    `;
-                    portfolioGallery.insertAdjacentHTML("beforeend", html);
+                    `);
                 }
             });
             bindLightbox();
         };
 
         renderPortfolio();
-
-        const filterBtns = document.querySelectorAll(".filter-btn");
-        filterBtns.forEach(btn => {
+        document.querySelectorAll(".filter-btn").forEach(btn => {
             btn.addEventListener("click", () => {
-                filterBtns.forEach(b => b.classList.remove("active"));
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
                 btn.classList.add("active");
                 renderPortfolio(btn.getAttribute("data-filter"));
             });
         });
     }
 
-    /* =========================================
-       6. Lightbox
-       ========================================= */
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const closeBtn = document.querySelector(".close-lightbox");
-
     function bindLightbox() {
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
         if (!lightbox) return;
-        const items = document.querySelectorAll(".portfolio-item img");
 
-        items.forEach(img => {
+        document.querySelectorAll(".portfolio-item img").forEach(img => {
             img.parentElement.addEventListener("click", () => {
                 lightboxImg.src = img.src;
                 lightbox.classList.add("active");
             });
         });
 
-        if (closeBtn) {
-            closeBtn.addEventListener("click", () => {
-                lightbox.classList.remove("active");
-            });
-        }
-
-        lightbox.addEventListener("click", (e) => {
-            if (e.target === lightbox) {
-                lightbox.classList.remove("active");
-            }
-        });
+        document.querySelector(".close-lightbox")?.addEventListener("click", () => lightbox.classList.remove("active"));
+        lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("active"); });
     }
-
     bindLightbox();
-
-    /* =========================================
-       7. Contact Form Handling (WhatsApp)
-       ========================================= */
-    const contactForm = document.getElementById("contactForm");
-    const popupMsg = document.getElementById("popup-msg");
-
-    if (contactForm) {
-        contactForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-
-            try {
-                const name = document.getElementById("name") ? document.getElementById("name").value : "Not Provided";
-                const email = document.getElementById("email") ? document.getElementById("email").value : "Not Provided";
-                const phone = document.getElementById("phone") ? document.getElementById("phone").value : "Not Provided";
-                const service = document.getElementById("service") ? document.getElementById("service").value : "Not Provided";
-                const subject = document.getElementById("subject") ? document.getElementById("subject").value : "Not Provided";
-                const message = document.getElementById("message") ? document.getElementById("message").value : "Not Provided";
-
-                const waText = `*New Website Inquiry!* 🚀%0A%0A*Name:* ${name}%0A*Email:* ${email}%0A*Phone:* ${phone}%0A*Service:* ${service}%0A*Subject:* ${subject}%0A*Message:* ${message}`;
-
-                const waNumber = "919170055886";
-
-                window.open(`https://wa.me/${waNumber}?text=${waText}`, '_blank');
-
-                if (popupMsg) {
-                    popupMsg.classList.add("show");
-                    setTimeout(() => {
-                        popupMsg.classList.remove("show");
-                    }, 3500);
-                }
-
-                contactForm.reset();
-
-            } catch (error) {
-                console.error("Error submitting form:", error);
-                alert("Something went wrong. Please make sure all required fields are filled.");
-            }
-        });
-    }
-
-    /* =========================================
-       9. Dark / Light Mode Toggle
-       ========================================= */
-    const themeToggle = document.getElementById("theme-toggle");
-    const body = document.body;
-
-    // Check if the user previously saved a theme preference
-    const savedTheme = localStorage.getItem("world_theme");
-
-    // If they chose light mode previously, apply it instantly
-    if (savedTheme === "light") {
-        body.classList.add("light-mode");
-        if (themeToggle) {
-            themeToggle.classList.replace("fa-sun", "fa-moon");
-        }
-    }
-
-    if (themeToggle) {
-        themeToggle.addEventListener("click", () => {
-            // Toggle the light-mode class
-            body.classList.toggle("light-mode");
-
-            // Check which mode is currently active and save it
-            if (body.classList.contains("light-mode")) {
-                localStorage.setItem("world_theme", "light");
-                themeToggle.classList.replace("fa-sun", "fa-moon");
-            } else {
-                localStorage.setItem("world_theme", "dark");
-                themeToggle.classList.replace("fa-moon", "fa-sun");
-            }
-        });
-    }
 });
